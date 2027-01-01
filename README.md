@@ -16,7 +16,7 @@ and Linux (x86-64), on the CPU, without keys or market data. LightGBM needs `lib
 minimal container images lack.
 
 ```bash
-git clone <this repository> ml-walkforward-forecasting
+git clone https://github.com/smartcontroltoday/ml-walkforward-forecasting.git
 cd ml-walkforward-forecasting
 uv run mlwf demo --check results/synthetic
 ```
