@@ -138,7 +138,7 @@ def predict(panel: Panel, boundaries: Sequence[date], config: Config) -> Predict
                     test_first=days[fold.test.start],
                     test_last=days[fold.test.stop - 1],
                     train_rows=len(fold.train) * len(panel.symbols),
-                    variants=config.trials if model.tuned else 1,
+                    variants=config.trials if model.tuned else 0,
                     params=dict(params),
                 )
             )

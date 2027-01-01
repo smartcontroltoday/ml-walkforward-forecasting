@@ -107,7 +107,7 @@ def test_run_keeps_the_final_period_closed(
         ("start", "final"),
         ("done", "final"),
     ]
-    assert log[1]["variants"] == 3  # the baseline and two logistic trials
+    assert log[1]["variants"] == 2  # two logistic trials; the baseline has nothing to tune
 
 
 @pytest.mark.parametrize(

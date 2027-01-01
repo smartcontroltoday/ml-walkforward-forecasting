@@ -3,7 +3,7 @@
   "phase": "dev",
   "config_sha256": "4e3bdfe4a81fbcb9a8bde86336b182dd26e1c6acbd025260c4aaaca497b1bc2f",
   "data_sha256": "56263a14319df5cc8993e9dc614ba5af8069b436b9f9163a22178dabd08f7a55",
-  "variants": 57,
+  "variants": 54,
   "positive": false,
   "evaluation": {
     "sessions": 712,
@@ -142,7 +142,7 @@
       "test_first": "2018-01-01",
       "test_last": "2018-12-31",
       "train_rows": 4248,
-      "variants": 1,
+      "variants": 0,
       "params": {}
     },
     {
@@ -193,7 +193,7 @@
       "test_first": "2019-01-01",
       "test_last": "2019-12-31",
       "train_rows": 5814,
-      "variants": 1,
+      "variants": 0,
       "params": {}
     },
     {
@@ -244,7 +244,7 @@
       "test_first": "2020-01-01",
       "test_last": "2020-09-30",
       "train_rows": 7380,
-      "variants": 1,
+      "variants": 0,
       "params": {}
     },
     {

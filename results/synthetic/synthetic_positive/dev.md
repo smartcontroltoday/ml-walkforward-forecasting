@@ -1,6 +1,6 @@
 ### synthetic-positive, dev
 
-Decisions 2018-01-01 to 2020-09-30, 712 sessions with a known label, 55.8% of labels are up. 57 model variants were fitted for tuning. Buy and hold: 22.5% p.a. after costs.
+Decisions 2018-01-01 to 2020-09-30, 712 sessions with a known label, 55.8% of labels are up. 54 model variants were fitted for tuning. Buy and hold: 22.5% p.a. after costs.
 
 | Model | Log loss | Brier | AUC | Accuracy | Gain over naive, 98.3% CI |
 | --- | --- | --- | --- | --- | --- |
