@@ -1,0 +1,35 @@
+# Real-data experiment. Fixed by docs/EXPERIMENT_SPEC.md before any data was requested.
+name = "real-etf-direction"
+seed = 20270101
+threads = 3
+models = ["naive", "logistic", "lightgbm", "mlp"]
+symbols = ["SPY", "QQQ", "IWM", "DIA", "EFA", "EEM", "TLT", "GLD", "XLE", "XLF"]
+
+[target]
+horizon = 5
+
+[features]
+select_k = 8
+
+[splits]
+embargo = 5
+min_train = 500
+dev = [2019-01-01, 2020-01-01, 2021-01-01, 2022-01-01, 2023-01-01, 2024-01-01]
+final = [2024-01-01, 2025-01-01, 2026-01-01, 2027-01-01]
+
+[tuning]
+trials = 20
+inner_folds = 3
+inner_size = 120
+
+[costs]
+spread_bps = 2.0
+slippage_bps = 1.0
+commission_bps = 0.5
+cost_multipliers = [0.0, 1.0, 2.0, 5.0]
+
+[evaluation]
+capital = 10000
+block = 20
+resamples = 10000
+alpha = 0.05
