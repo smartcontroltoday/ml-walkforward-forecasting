@@ -1,0 +1,292 @@
+{
+  "experiment": "synthetic-negative",
+  "phase": "dev",
+  "config_sha256": "4e3bdfe4a81fbcb9a8bde86336b182dd26e1c6acbd025260c4aaaca497b1bc2f",
+  "data_sha256": "56263a14319df5cc8993e9dc614ba5af8069b436b9f9163a22178dabd08f7a55",
+  "variants": 57,
+  "positive": false,
+  "evaluation": {
+    "sessions": 712,
+    "up_share": 0.5559456928838952,
+    "rows": [
+      {
+        "model": "naive",
+        "log_loss": 0.6881777546835043,
+        "brier": 0.24751750981878337,
+        "auc": 0.5,
+        "accuracy": 0.5559456928838952,
+        "log_loss_gain": null,
+        "net_return": 0.17511035007840747,
+        "volatility": 0.09866715725551793,
+        "sharpe": 1.6851820094309204,
+        "max_drawdown": 0.09102116264009064,
+        "exposure": 0.9972144846796658,
+        "trades": 12,
+        "turnover": 0.9064495042722523,
+        "cost_per_year": 0.00022662057947142665,
+        "return_gain": null,
+        "verdict": "baseline"
+      },
+      {
+        "model": "logistic",
+        "log_loss": 0.6883900347538647,
+        "brier": 0.2476229805139387,
+        "auc": 0.47163875559928575,
+        "accuracy": 0.5559456928838952,
+        "log_loss_gain": {
+          "estimate": -0.00021228007036044227,
+          "low": -0.0005339151711822857,
+          "high": 0.00013341742604660507
+        },
+        "net_return": 0.17511035007840747,
+        "volatility": 0.09866715725551793,
+        "sharpe": 1.6851820094309204,
+        "max_drawdown": 0.09102116264009064,
+        "exposure": 0.9972144846796658,
+        "trades": 12,
+        "turnover": 0.9064495042722523,
+        "cost_per_year": 0.00022662057947142665,
+        "return_gain": {
+          "estimate": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "verdict": "no evidence"
+      },
+      {
+        "model": "lightgbm",
+        "log_loss": 0.6890140549029374,
+        "brier": 0.24793059330748463,
+        "auc": 0.5032614469250571,
+        "accuracy": 0.552434456928839,
+        "log_loss_gain": {
+          "estimate": -0.0008363002194331486,
+          "low": -0.003967072436884632,
+          "high": 0.0023641058438981697
+        },
+        "net_return": 0.17660901714962662,
+        "volatility": 0.09556460336833474,
+        "sharpe": 1.7500821807320717,
+        "max_drawdown": 0.09158632599534644,
+        "exposure": 0.9507892293407614,
+        "trades": 54,
+        "turnover": 3.7169488643017683,
+        "cost_per_year": 0.0009292455284686268,
+        "return_gain": {
+          "estimate": 0.0009737911349604003,
+          "low": -0.014219725629431206,
+          "high": 0.02029159745506704
+        },
+        "verdict": "no evidence"
+      },
+      {
+        "model": "mlp",
+        "log_loss": 0.6909848403105094,
+        "brier": 0.24890582680513648,
+        "auc": 0.48131924884498895,
+        "accuracy": 0.5435393258426966,
+        "log_loss_gain": {
+          "estimate": -0.002807085627005178,
+          "low": -0.005995662732002607,
+          "high": 0.00043479662577767056
+        },
+        "net_return": 0.16054380654975198,
+        "volatility": 0.09483107922414999,
+        "sharpe": 1.6178304243731103,
+        "max_drawdown": 0.09054480802783105,
+        "exposure": 0.9449860724233984,
+        "trades": 66,
+        "turnover": 4.491831460077106,
+        "cost_per_year": 0.0011229653279975881,
+        "return_gain": {
+          "estimate": -0.012851513183723693,
+          "low": -0.03315416337973862,
+          "high": 0.0043809001184347334
+        },
+        "verdict": "no evidence"
+      }
+    ],
+    "buy_and_hold_return": 0.17511035007840747,
+    "cost_sensitivity": {
+      "naive": [
+        0.17527848270860225,
+        0.17511035007840747,
+        0.17494217599604167,
+        0.17443740476064407
+      ],
+      "logistic": [
+        0.17527848270860225,
+        0.17511035007840747,
+        0.17494217599604167,
+        0.17443740476064407
+      ],
+      "lightgbm": [
+        0.1775014731126885,
+        0.17660901714962662,
+        0.17571702603845618,
+        0.17304397378140735
+      ],
+      "mlp": [
+        0.16159005543158633,
+        0.16054380654975198,
+        0.1594982971645753,
+        0.15636598328973883
+      ]
+    }
+  },
+  "folds": [
+    {
+      "model": "naive",
+      "train_first": "2015-03-31",
+      "train_last": "2017-12-14",
+      "test_first": "2018-01-01",
+      "test_last": "2018-12-31",
+      "train_rows": 4248,
+      "variants": 1,
+      "params": {}
+    },
+    {
+      "model": "logistic",
+      "train_first": "2015-03-31",
+      "train_last": "2017-12-14",
+      "test_first": "2018-01-01",
+      "test_last": "2018-12-31",
+      "train_rows": 4248,
+      "variants": 6,
+      "params": {
+        "l2": 7.761533923098797
+      }
+    },
+    {
+      "model": "lightgbm",
+      "train_first": "2015-03-31",
+      "train_last": "2017-12-14",
+      "test_first": "2018-01-01",
+      "test_last": "2018-12-31",
+      "train_rows": 4248,
+      "variants": 6,
+      "params": {
+        "num_leaves": 10,
+        "min_data_in_leaf": 446,
+        "lambda_l2": 0.0834087314411084,
+        "rounds": 43
+      }
+    },
+    {
+      "model": "mlp",
+      "train_first": "2015-03-31",
+      "train_last": "2017-12-14",
+      "test_first": "2018-01-01",
+      "test_last": "2018-12-31",
+      "train_rows": 4248,
+      "variants": 6,
+      "params": {
+        "hidden": 8,
+        "weight_decay": 0.00018354619576988685,
+        "epochs": 6
+      }
+    },
+    {
+      "model": "naive",
+      "train_first": "2015-03-31",
+      "train_last": "2018-12-14",
+      "test_first": "2019-01-01",
+      "test_last": "2019-12-31",
+      "train_rows": 5814,
+      "variants": 1,
+      "params": {}
+    },
+    {
+      "model": "logistic",
+      "train_first": "2015-03-31",
+      "train_last": "2018-12-14",
+      "test_first": "2019-01-01",
+      "test_last": "2019-12-31",
+      "train_rows": 5814,
+      "variants": 6,
+      "params": {
+        "l2": 7.761533923098797
+      }
+    },
+    {
+      "model": "lightgbm",
+      "train_first": "2015-03-31",
+      "train_last": "2018-12-14",
+      "test_first": "2019-01-01",
+      "test_last": "2019-12-31",
+      "train_rows": 5814,
+      "variants": 6,
+      "params": {
+        "num_leaves": 5,
+        "min_data_in_leaf": 141,
+        "lambda_l2": 53.0669440489163,
+        "rounds": 10
+      }
+    },
+    {
+      "model": "mlp",
+      "train_first": "2015-03-31",
+      "train_last": "2018-12-14",
+      "test_first": "2019-01-01",
+      "test_last": "2019-12-31",
+      "train_rows": 5814,
+      "variants": 6,
+      "params": {
+        "hidden": 16,
+        "weight_decay": 0.04742998240424173,
+        "epochs": 8
+      }
+    },
+    {
+      "model": "naive",
+      "train_first": "2015-03-31",
+      "train_last": "2019-12-16",
+      "test_first": "2020-01-01",
+      "test_last": "2020-09-30",
+      "train_rows": 7380,
+      "variants": 1,
+      "params": {}
+    },
+    {
+      "model": "logistic",
+      "train_first": "2015-03-31",
+      "train_last": "2019-12-16",
+      "test_first": "2020-01-01",
+      "test_last": "2020-09-30",
+      "train_rows": 7380,
+      "variants": 6,
+      "params": {
+        "l2": 7.761533923098797
+      }
+    },
+    {
+      "model": "lightgbm",
+      "train_first": "2015-03-31",
+      "train_last": "2019-12-16",
+      "test_first": "2020-01-01",
+      "test_last": "2020-09-30",
+      "train_rows": 7380,
+      "variants": 6,
+      "params": {
+        "num_leaves": 15,
+        "min_data_in_leaf": 172,
+        "lambda_l2": 1.010373285001628,
+        "rounds": 12
+      }
+    },
+    {
+      "model": "mlp",
+      "train_first": "2015-03-31",
+      "train_last": "2019-12-16",
+      "test_first": "2020-01-01",
+      "test_last": "2020-09-30",
+      "train_rows": 7380,
+      "variants": 6,
+      "params": {
+        "hidden": 8,
+        "weight_decay": 0.00018354619576988685,
+        "epochs": 6
+      }
+    }
+  ]
+}

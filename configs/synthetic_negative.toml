@@ -1,0 +1,39 @@
+# Negative control: volume says nothing about prices. The pipeline must not claim a result.
+name = "synthetic-negative"
+seed = 7
+threads = 3
+models = ["naive", "logistic", "lightgbm", "mlp"]
+
+[synthetic]
+sessions = 1500
+symbols = 6
+signal = 0.0
+seed = 42
+
+[target]
+horizon = 5
+
+[features]
+select_k = 6
+
+[splits]
+embargo = 5
+min_train = 500
+dev = [2018-01-01, 2019-01-01, 2020-01-01, 2020-10-01]
+
+[tuning]
+trials = 6
+inner_folds = 2
+inner_size = 100
+
+[costs]
+spread_bps = 2.0
+slippage_bps = 1.0
+commission_bps = 0.5
+cost_multipliers = [0.0, 1.0, 2.0, 5.0]
+
+[evaluation]
+capital = 10000
+block = 20
+resamples = 5000
+alpha = 0.05
