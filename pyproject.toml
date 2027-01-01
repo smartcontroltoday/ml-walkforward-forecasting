@@ -1,0 +1,68 @@
+[project]
+name = "ml-walkforward-forecasting"
+version = "0.1.0"
+description = "Leakage-safe walk-forward ML experiments on daily bars, judged against a naive baseline after trading costs"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "SmartControl" }]
+requires-python = ">=3.12"
+dependencies = [
+    "honest-backtester",
+    "lightgbm>=4.6",
+    "numpy>=2",
+    "optuna>=5",
+    "pyarrow>=18",
+    "torch>=2.8",
+]
+
+[project.scripts]
+mlwf = "mlwf.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.6,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "mlwf"
+
+[tool.uv]
+# The lock file covers the platforms this project supports, and nothing else.
+environments = [
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+
+[tool.uv.sources]
+honest-backtester = { path = "vendor/honest_backtester-0.1.0-py3-none-any.whl" }
+# PyPI's Linux wheel of torch pulls in several GB of CUDA libraries. The macOS wheel on PyPI is
+# already CPU/MPS only.
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[dependency-groups]
+dev = ["hypothesis", "mypy", "pytest", "ruff"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "C4", "PT", "DTZ", "RET"]
+
+[tool.mypy]
+strict = true
+packages = ["mlwf"]
+mypy_path = "src"
+
+[[tool.mypy.overrides]]
+module = ["lightgbm.*", "pyarrow.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
