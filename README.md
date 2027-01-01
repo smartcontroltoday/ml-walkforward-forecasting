@@ -145,7 +145,7 @@ tagged.
 ## Development
 
 ```bash
-uv run pytest          # about 30 seconds
+uv run pytest          # under a minute
 uv run ruff check . && uv run ruff format --check . && uv run mypy
 ```
 
