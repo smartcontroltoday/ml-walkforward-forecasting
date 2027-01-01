@@ -113,4 +113,7 @@ run is logged and mentioned in the report.
 
 ## Amendments
 
-None.
+**2027-01-01, after the run. End of the data.** The run took place in the evening of 2026-12-31 New York
+time. The data pipeline did not yet deliver the bar of that day, so the final test ended with the session
+of 2026-12-30, one session earlier than planned. The run was not repeated. `scripts/run_real.sh` now ends
+the download at the same place, so that it requests the data that were used. Nothing else was changed.

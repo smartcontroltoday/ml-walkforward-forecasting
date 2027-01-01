@@ -28,5 +28,6 @@ fetch() { # end date (exclusive), output file
 fetch 2024-01-01 dev.parquet
 uv run mlwf run "$CONFIG" --bars "$DATA_DIR/dev.parquet" --out "$OUT_DIR"
 
-fetch 2027-01-01 all.parquet
+# The run of record had no bar for 2026-12-31 yet; see "Amendments" in the spec.
+fetch 2026-12-31 all.parquet
 uv run mlwf run "$CONFIG" --bars "$DATA_DIR/all.parquet" --out "$OUT_DIR" --open-final

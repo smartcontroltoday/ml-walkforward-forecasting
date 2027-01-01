@@ -1,0 +1,394 @@
+{
+  "experiment": "real-etf-direction",
+  "phase": "dev",
+  "config_sha256": "0fc501d070f8f533442a78b9e3326e3caf709b2c36dd0fbf51feecc651e068d3",
+  "data_sha256": "3371578cc395daafa76e05e7288c5ac69ff84f24eb5df7a150a0f5811e8be04f",
+  "variants": 300,
+  "positive": false,
+  "evaluation": {
+    "sessions": 1252,
+    "up_share": 0.5626198083067092,
+    "rows": [
+      {
+        "model": "naive",
+        "log_loss": 0.6862604400345108,
+        "brier": 0.24655767661477526,
+        "auc": 0.5,
+        "accuracy": 0.5626198083067092,
+        "log_loss_gain": null,
+        "net_return": 0.11113401201269979,
+        "volatility": 0.16819124471619393,
+        "sharpe": 0.711237776951825,
+        "max_drawdown": 0.28730251204742563,
+        "exposure": 0.9984101748807632,
+        "trades": 20,
+        "turnover": 0.5374342223269092,
+        "cost_per_year": 0.000134364107899983,
+        "return_gain": null,
+        "verdict": "baseline"
+      },
+      {
+        "model": "logistic",
+        "log_loss": 0.6869655121828062,
+        "brier": 0.24689748765188585,
+        "auc": 0.51024423623876,
+        "accuracy": 0.5626198083067092,
+        "log_loss_gain": {
+          "estimate": -0.0007050721482955072,
+          "low": -0.0022094251856199965,
+          "high": 0.0004926446641884623
+        },
+        "net_return": 0.11113401201269979,
+        "volatility": 0.16819124471619393,
+        "sharpe": 0.711237776951825,
+        "max_drawdown": 0.28730251204742563,
+        "exposure": 0.9984101748807632,
+        "trades": 20,
+        "turnover": 0.5374342223269092,
+        "cost_per_year": 0.000134364107899983,
+        "return_gain": {
+          "estimate": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        },
+        "verdict": "no evidence"
+      },
+      {
+        "model": "lightgbm",
+        "log_loss": 0.6875659333296523,
+        "brier": 0.24719330901613684,
+        "auc": 0.5133507680518465,
+        "accuracy": 0.5609424920127796,
+        "log_loss_gain": {
+          "estimate": -0.0013054932951414842,
+          "low": -0.003983264073427469,
+          "high": 0.0009798766444322378
+        },
+        "net_return": 0.10865258146236578,
+        "volatility": 0.1678554197446168,
+        "sharpe": 0.69899640334106,
+        "max_drawdown": 0.2866893087310074,
+        "exposure": 0.9960254372019077,
+        "trades": 32,
+        "turnover": 0.7959948034323564,
+        "cost_per_year": 0.0001990041052646353,
+        "return_gain": {
+          "estimate": -0.0022936323119150783,
+          "low": -0.005797891606200315,
+          "high": 0.00032862558308258935
+        },
+        "verdict": "no evidence"
+      },
+      {
+        "model": "mlp",
+        "log_loss": 0.6884226653730521,
+        "brier": 0.24762593462511745,
+        "auc": 0.4994188673322002,
+        "accuracy": 0.5595047923322684,
+        "log_loss_gain": {
+          "estimate": -0.002162225338541226,
+          "low": -0.008307408363737053,
+          "high": 0.003606583145376226
+        },
+        "net_return": 0.10681845275416979,
+        "volatility": 0.16560051994181535,
+        "sharpe": 0.6962475472849242,
+        "max_drawdown": 0.28714436746372074,
+        "exposure": 0.9534976152623212,
+        "trades": 162,
+        "turnover": 4.792760121846222,
+        "cost_per_year": 0.0011981953644578725,
+        "return_gain": {
+          "estimate": -0.004325011156109032,
+          "low": -0.033299177842104344,
+          "high": 0.019671115484407697
+        },
+        "verdict": "no evidence"
+      }
+    ],
+    "buy_and_hold_return": 0.11113401201269979,
+    "cost_sensitivity": {
+      "naive": [
+        0.11122222081291255,
+        0.11113401201269979,
+        0.11104577707231456,
+        0.11078091522779454
+      ],
+      "logistic": [
+        0.11122222081291255,
+        0.11113401201269979,
+        0.11104577707231456,
+        0.11078091522779454
+      ],
+      "lightgbm": [
+        0.10880280441243362,
+        0.10865258146236578,
+        0.10850236719917428,
+        0.10805173197606144
+      ],
+      "mlp": [
+        0.10766024654012751,
+        0.10681845275416979,
+        0.10597701951986216,
+        0.10345494683512957
+      ]
+    }
+  },
+  "folds": [
+    {
+      "model": "naive",
+      "train_first": "2016-04-05",
+      "train_last": "2018-12-13",
+      "test_first": "2019-01-02",
+      "test_last": "2019-12-31",
+      "train_rows": 6800,
+      "variants": 0,
+      "params": {}
+    },
+    {
+      "model": "logistic",
+      "train_first": "2016-04-05",
+      "train_last": "2018-12-13",
+      "test_first": "2019-01-02",
+      "test_last": "2019-12-31",
+      "train_rows": 6800,
+      "variants": 20,
+      "params": {
+        "l2": 7.123555200539103
+      }
+    },
+    {
+      "model": "lightgbm",
+      "train_first": "2016-04-05",
+      "train_last": "2018-12-13",
+      "test_first": "2019-01-02",
+      "test_last": "2019-12-31",
+      "train_rows": 6800,
+      "variants": 20,
+      "params": {
+        "num_leaves": 14,
+        "min_data_in_leaf": 130,
+        "lambda_l2": 5.3657304128613434,
+        "rounds": 19
+      }
+    },
+    {
+      "model": "mlp",
+      "train_first": "2016-04-05",
+      "train_last": "2018-12-13",
+      "test_first": "2019-01-02",
+      "test_last": "2019-12-31",
+      "train_rows": 6800,
+      "variants": 20,
+      "params": {
+        "hidden": 8,
+        "weight_decay": 0.06099370003142596,
+        "epochs": 5
+      }
+    },
+    {
+      "model": "naive",
+      "train_first": "2016-04-05",
+      "train_last": "2019-12-13",
+      "test_first": "2020-01-02",
+      "test_last": "2020-12-31",
+      "train_rows": 9320,
+      "variants": 0,
+      "params": {}
+    },
+    {
+      "model": "logistic",
+      "train_first": "2016-04-05",
+      "train_last": "2019-12-13",
+      "test_first": "2020-01-02",
+      "test_last": "2020-12-31",
+      "train_rows": 9320,
+      "variants": 20,
+      "params": {
+        "l2": 7.123555200539103
+      }
+    },
+    {
+      "model": "lightgbm",
+      "train_first": "2016-04-05",
+      "train_last": "2019-12-13",
+      "test_first": "2020-01-02",
+      "test_last": "2020-12-31",
+      "train_rows": 9320,
+      "variants": 20,
+      "params": {
+        "num_leaves": 3,
+        "min_data_in_leaf": 265,
+        "lambda_l2": 0.08222238712489606,
+        "rounds": 13
+      }
+    },
+    {
+      "model": "mlp",
+      "train_first": "2016-04-05",
+      "train_last": "2019-12-13",
+      "test_first": "2020-01-02",
+      "test_last": "2020-12-31",
+      "train_rows": 9320,
+      "variants": 20,
+      "params": {
+        "hidden": 8,
+        "weight_decay": 0.001695110840676204,
+        "epochs": 4
+      }
+    },
+    {
+      "model": "naive",
+      "train_first": "2016-04-05",
+      "train_last": "2020-12-15",
+      "test_first": "2021-01-04",
+      "test_last": "2021-12-31",
+      "train_rows": 11850,
+      "variants": 0,
+      "params": {}
+    },
+    {
+      "model": "logistic",
+      "train_first": "2016-04-05",
+      "train_last": "2020-12-15",
+      "test_first": "2021-01-04",
+      "test_last": "2021-12-31",
+      "train_rows": 11850,
+      "variants": 20,
+      "params": {
+        "l2": 7.123555200539103
+      }
+    },
+    {
+      "model": "lightgbm",
+      "train_first": "2016-04-05",
+      "train_last": "2020-12-15",
+      "test_first": "2021-01-04",
+      "test_last": "2021-12-31",
+      "train_rows": 11850,
+      "variants": 20,
+      "params": {
+        "num_leaves": 3,
+        "min_data_in_leaf": 304,
+        "lambda_l2": 79.4355756796924,
+        "rounds": 21
+      }
+    },
+    {
+      "model": "mlp",
+      "train_first": "2016-04-05",
+      "train_last": "2020-12-15",
+      "test_first": "2021-01-04",
+      "test_last": "2021-12-31",
+      "train_rows": 11850,
+      "variants": 20,
+      "params": {
+        "hidden": 8,
+        "weight_decay": 0.001695110840676204,
+        "epochs": 4
+      }
+    },
+    {
+      "model": "naive",
+      "train_first": "2016-04-05",
+      "train_last": "2021-12-15",
+      "test_first": "2022-01-03",
+      "test_last": "2022-12-30",
+      "train_rows": 14370,
+      "variants": 0,
+      "params": {}
+    },
+    {
+      "model": "logistic",
+      "train_first": "2016-04-05",
+      "train_last": "2021-12-15",
+      "test_first": "2022-01-03",
+      "test_last": "2022-12-30",
+      "train_rows": 14370,
+      "variants": 20,
+      "params": {
+        "l2": 0.013049370531242697
+      }
+    },
+    {
+      "model": "lightgbm",
+      "train_first": "2016-04-05",
+      "train_last": "2021-12-15",
+      "test_first": "2022-01-03",
+      "test_last": "2022-12-30",
+      "train_rows": 14370,
+      "variants": 20,
+      "params": {
+        "num_leaves": 3,
+        "min_data_in_leaf": 93,
+        "lambda_l2": 27.668158085367736,
+        "rounds": 45
+      }
+    },
+    {
+      "model": "mlp",
+      "train_first": "2016-04-05",
+      "train_last": "2021-12-15",
+      "test_first": "2022-01-03",
+      "test_last": "2022-12-30",
+      "train_rows": 14370,
+      "variants": 20,
+      "params": {
+        "hidden": 4,
+        "weight_decay": 0.0160341656187799,
+        "epochs": 11
+      }
+    },
+    {
+      "model": "naive",
+      "train_first": "2016-04-05",
+      "train_last": "2022-12-14",
+      "test_first": "2023-01-03",
+      "test_last": "2023-12-29",
+      "train_rows": 16880,
+      "variants": 0,
+      "params": {}
+    },
+    {
+      "model": "logistic",
+      "train_first": "2016-04-05",
+      "train_last": "2022-12-14",
+      "test_first": "2023-01-03",
+      "test_last": "2023-12-29",
+      "train_rows": 16880,
+      "variants": 20,
+      "params": {
+        "l2": 7.123555200539103
+      }
+    },
+    {
+      "model": "lightgbm",
+      "train_first": "2016-04-05",
+      "train_last": "2022-12-14",
+      "test_first": "2023-01-03",
+      "test_last": "2023-12-29",
+      "train_rows": 16880,
+      "variants": 20,
+      "params": {
+        "num_leaves": 8,
+        "min_data_in_leaf": 298,
+        "lambda_l2": 16.072541240991107,
+        "rounds": 10
+      }
+    },
+    {
+      "model": "mlp",
+      "train_first": "2016-04-05",
+      "train_last": "2022-12-14",
+      "test_first": "2023-01-03",
+      "test_last": "2023-12-29",
+      "train_rows": 16880,
+      "variants": 20,
+      "params": {
+        "hidden": 4,
+        "weight_decay": 0.003251834457678684,
+        "epochs": 2
+      }
+    }
+  ]
+}
